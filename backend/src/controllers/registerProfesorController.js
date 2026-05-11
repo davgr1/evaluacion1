@@ -27,7 +27,7 @@ resgisterProfesorController.register = async (req, res) => {
         }
 
         const randomNumber = crypto.randomBytes(3).toString("hex");
-        const passwordHased = await bcryptjs.hash(password, 10);
+        const passwordHased = await bcryptjs.hash(passwordHased, 10);
         const token = jsonwebtoken.sign(
             {randomNumber,
                 name,

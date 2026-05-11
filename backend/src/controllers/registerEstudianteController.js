@@ -28,7 +28,7 @@ resgisterEstudianteController.register = async (req, res) => {
         }
 
         const randomNumber = crypto.randomBytes(3).toString("hex");
-        const passwordHash = await bcryptjs.hash(password, 10);
+        const passwordHash = await bcryptjs.hash(passwordHash, 10);
         const token = jsonwebtoken.sign(
             {randomNumber,
                 name,
@@ -59,7 +59,7 @@ resgisterEstudianteController.register = async (req, res) => {
             subject: "verificacion de cuenta",
             text: "para verification de cuenta, utiliza codigo" + randomNumber + "expira en 15 minutos"
         }
-        transporter.MailMessage.sendMail(emailOptions, (error, info) => {
+        transporter.sendMail(mailOptions, (error, info) => {
             if(error){
                 console.log("error" + error);
                 return res.status(500).json({message: "error sending email"})
