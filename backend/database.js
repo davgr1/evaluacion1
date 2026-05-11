@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { config } from "./config.js";
 
-mongoose.connection(config.db.URI);
+mongoose.connect(config.db.URI);
 
 const connection = mongoose.connection;
 

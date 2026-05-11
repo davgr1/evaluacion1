@@ -7,7 +7,7 @@ import { config } from "../../config.js";
 import estudianteModel from "../models/estudiantes.js";
 
 const recoveryPasswordController ={};
- recoveryPasswordController = async (req, res) => {
+ recoveryPasswordController.requestCode = async (req, res) => {
     try {
     const {email} = req.body;
     const userFound = await estudianteModel.findOne({email});

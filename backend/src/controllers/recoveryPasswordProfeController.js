@@ -7,7 +7,7 @@ import { config } from "../../config.js";
 import profesorModel from "../models/profesores.js";
 
 const recoveryPasswordProfesController ={};
- recoveryPasswordProfesController = async (req, res) => {
+ recoveryPasswordProfesController.requestCode = async (req, res) => {
     try {
     const {email} = req.body;
     const userFound = await profesorModel.findOne({email});
